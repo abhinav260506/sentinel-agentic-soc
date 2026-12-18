@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="AEGIS — Agentic AI Security Operations Center">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#08121E"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="20%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="360" rx="16" fill="url(#glowLeft)"/>
+  <rect width="1200" height="360" rx="16" fill="url(#glowRight)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="15" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Top & Bottom Accent Hairlines -->
+  <rect x="120" y="0" width="960" height="2" fill="url(#accentLine)"/>
+  <rect x="180" y="358" width="840" height="2" fill="url(#accentLine)"/>
+
+  <!-- Left Emblem: Cyber Shield + Agent Graph -->
+  <g transform="translate(88, 72)">
+    <!-- Outer hexagon / radar ring -->
+    <circle cx="96" cy="108" r="88" fill="#0B1324" stroke="#1E293B" stroke-width="1.5"/>
+    <circle cx="96" cy="108" r="72" fill="none" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.5"/>
+
+    <!-- Shield Silhouette -->
+    <path d="M96 34 L154 58 V108 C154 146 128 173 96 186 C64 173 38 146 38 108 V58 Z"
+          fill="#0F172A" stroke="url(#shieldGrad)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M96 46 L142 65 V107 C142 138 121 160 96 171 C71 160 50 138 50 107 V65 Z"
+          fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.25"/>
+
+    <!-- Internal LangGraph / Agent Mesh -->
+    <line x1="96" y1="74" x2="70" y2="104" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.8"/>
+    <line x1="96" y1="74" x2="122" y2="104" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.8"/>
+    <line x1="70" y1="104" x2="96" y2="138" stroke="#10B981" stroke-width="1.8" stroke-opacity="0.8"/>
+    <line x1="122" y1="104" x2="96" y2="138" stroke="#10B981" stroke-width="1.8" stroke-opacity="0.8"/>
+    <line x1="70" y1="104" x2="122" y2="104" stroke="#22D3EE" stroke-width="1.4" stroke-opacity="0.5"/>
+
+    <!-- Agent Nodes -->
+    <circle cx="96" cy="74" r="7" fill="#38BDF8"/>
+    <circle cx="70" cy="104" r="6" fill="#22D3EE"/>
+    <circle cx="122" cy="104" r="6" fill="#22D3EE"/>
+    <circle cx="96" cy="138" r="7" fill="#10B981"/>
+    <circle cx="96" cy="74" r="11" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(320, 88)">
+    <!-- Status Badge -->
+    <rect x="0" y="0" width="248" height="26" rx="13" fill="#0F172A" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="16" cy="13" r="4" fill="#10B981"/>
+    <text x="28" y="17" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">EVIDENCE-FIRST AGENTIC SOC</text>
+
+    <!-- Main Wordmark -->
+    <text x="0" y="88" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="4">AEGIS</text>
+    <text x="228" y="86" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" letter-spacing="1.5">v1.0</text>
+
+    <!-- Tagline -->
+    <text x="0" y="122" fill="#CBD5E1" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">
+      Agentic Engine for Intelligent Security Investigation &amp; Response
+    </text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 152)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="152" height="30" rx="6" fill="#0F172A" stroke="#1E3A5F"/>
+      <text x="14" y="19" fill="#38BDF8">4-Layer Detection</text>
+
+      <rect x="164" y="0" width="176" height="30" rx="6" fill="#0F172A" stroke="#1E3A5F"/>
+      <text x="178" y="19" fill="#22D3EE">LangGraph 8-Agent</text>
+
+      <rect x="352" y="0" width="150" height="30" rx="6" fill="#0F172A" stroke="#1E3A5F"/>
+      <text x="366" y="19" fill="#10B981">Grounded RAG + TI</text>
+
+      <rect x="514" y="0" width="166" height="30" rx="6" fill="#0F172A" stroke="#1E3A5F"/>
+      <text x="528" y="19" fill="#A78BFA">Zero-Trust Gateway</text>
+    </g>
+
+    <!-- Tech Stack Footer -->
+    <text x="0" y="214" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+      FastAPI  •  LangGraph  •  Next.js 14  •  TypeScript  •  MITRE ATT&amp;CK  •  SQLAlchemy
+    </text>
+  </g>
+</svg>

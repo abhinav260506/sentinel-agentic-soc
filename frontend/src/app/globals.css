@@ -1,0 +1,508 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   AEGIS-SOC Phase 8 — Professional SOC Design System
+   ===================================================================== */
+
+/* Google Fonts — Professional monospace + UI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Core Background Tokens */
+  --bg-main: #060a12;
+  --bg-surface: #0a1020;
+  --bg-card: rgba(10, 16, 32, 0.92);
+  --bg-card-hover: rgba(20, 30, 55, 0.85);
+  --bg-elevated: rgba(15, 23, 42, 0.98);
+
+  /* Border Tokens */
+  --border-subtle: rgba(51, 65, 85, 0.5);
+  --border-normal: rgba(71, 85, 105, 0.6);
+  --border-glow-cyan: rgba(6, 182, 212, 0.35);
+  --border-glow-amber: rgba(245, 158, 11, 0.35);
+  --border-glow-red: rgba(239, 68, 68, 0.35);
+  --border-glow-purple: rgba(139, 92, 246, 0.35);
+
+  /* Accent Colors */
+  --cyan-accent: #06b6d4;
+  --cyan-soft: #22d3ee;
+  --emerald-accent: #10b981;
+  --amber-accent: #f59e0b;
+  --red-accent: #ef4444;
+  --red-bright: #f87171;
+  --purple-accent: #8b5cf6;
+  --purple-soft: #a78bfa;
+
+  /* Severity Tokens */
+  --sev-critical-bg: rgba(127, 29, 29, 0.25);
+  --sev-critical-border: rgba(239, 68, 68, 0.45);
+  --sev-critical-text: #fca5a5;
+  --sev-high-bg: rgba(120, 53, 15, 0.25);
+  --sev-high-border: rgba(245, 158, 11, 0.45);
+  --sev-high-text: #fcd34d;
+  --sev-medium-bg: rgba(30, 64, 175, 0.2);
+  --sev-medium-border: rgba(96, 165, 250, 0.35);
+  --sev-medium-text: #93c5fd;
+  --sev-low-bg: rgba(20, 83, 45, 0.2);
+  --sev-low-border: rgba(52, 211, 153, 0.35);
+  --sev-low-text: #6ee7b7;
+
+  /* Text Tokens */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-faint: #475569;
+  --text-accent: #06b6d4;
+}
+
+/* =====================================================================
+   Global Reset & Base
+   ===================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(6, 182, 212, 0.055) 0%, transparent 40%),
+    radial-gradient(ellipse at 92% 88%, rgba(139, 92, 246, 0.045) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(15, 23, 42, 0.8) 0%, transparent 100%);
+}
+
+/* Terminal / Monospace Text */
+.font-mono, code, pre, kbd {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+}
+
+/* Text selection */
+::selection {
+  background-color: rgba(6, 182, 212, 0.28);
+  color: #e2f8fc;
+}
+
+/* =====================================================================
+   Custom Scrollbar — Thin Professional Dark
+   ===================================================================== */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 16, 32, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.7);
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.9);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51, 65, 85, 0.7) transparent;
+}
+
+/* =====================================================================
+   Glassmorphism Card Utility Classes
+   ===================================================================== */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-glow-cyan);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(6, 182, 212, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.glass-panel-critical {
+  background: rgba(40, 10, 10, 0.9);
+  border-color: var(--sev-critical-border);
+  box-shadow:
+    0 4px 24px rgba(239, 68, 68, 0.1),
+    inset 0 0 0 1px rgba(239, 68, 68, 0.05);
+}
+
+.glass-panel-amber {
+  background: rgba(40, 25, 5, 0.9);
+  border-color: var(--sev-high-border);
+  box-shadow:
+    0 4px 24px rgba(245, 158, 11, 0.08),
+    inset 0 0 0 1px rgba(245, 158, 11, 0.04);
+}
+
+/* =====================================================================
+   Metric Card Glow Hover
+   ===================================================================== */
+.metric-card-glow {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card-glow:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.metric-card-critical:hover {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.metric-card-amber:hover {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+/* =====================================================================
+   SOC Table Row Styles
+   ===================================================================== */
+.soc-table-row {
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.soc-table-row:hover {
+  background-color: rgba(6, 182, 212, 0.04);
+}
+
+.soc-table-row.selected {
+  background-color: rgba(6, 182, 212, 0.08);
+  border-left: 2px solid var(--cyan-accent);
+}
+
+/* =====================================================================
+   Severity Badge Utility
+   ===================================================================== */
+.sev-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.sev-badge-critical {
+  background: var(--sev-critical-bg);
+  border-color: var(--sev-critical-border);
+  color: var(--sev-critical-text);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+}
+.sev-badge-high {
+  background: var(--sev-high-bg);
+  border-color: var(--sev-high-border);
+  color: var(--sev-high-text);
+}
+.sev-badge-medium {
+  background: var(--sev-medium-bg);
+  border-color: var(--sev-medium-border);
+  color: var(--sev-medium-text);
+}
+.sev-badge-low {
+  background: var(--sev-low-bg);
+  border-color: var(--sev-low-border);
+  color: var(--sev-low-text);
+}
+.sev-badge-info {
+  background: rgba(71, 85, 105, 0.25);
+  border-color: rgba(100, 116, 139, 0.4);
+  color: #94a3b8;
+}
+
+/* =====================================================================
+   Animations & Keyframes
+   ===================================================================== */
+
+/* Live pulse ring for critical alerts */
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 1; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Blink cursor for terminal inputs */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Panel fade-in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide in from right for detail panels */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from left */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Toast notification */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Shimmer for loading skeletons */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* Data stream scan-line */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Glow pulse on critical nodes */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), 0 0 16px rgba(239, 68, 68, 0.15); }
+  50% { box-shadow: 0 0 16px rgba(239, 68, 68, 0.7), 0 0 32px rgba(239, 68, 68, 0.3); }
+}
+
+/* Number counter spin-up */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================================
+   Utility Animation Classes
+   ===================================================================== */
+.animate-fade-in { animation: fade-in 0.3s ease forwards; }
+.animate-slide-right { animation: slide-in-right 0.25s ease forwards; }
+.animate-slide-left { animation: slide-in-left 0.25s ease forwards; }
+.animate-toast { animation: toast-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.animate-glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-count-up { animation: count-up 0.4s ease forwards; }
+
+/* Pulse dot for live indicator */
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Pulse ring for live status indicators */
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse-ring 2s ease-out infinite;
+  opacity: 0.6;
+}
+
+/* =====================================================================
+   Loading Skeleton Shimmer
+   ===================================================================== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.6) 25%,
+    rgba(51, 65, 85, 0.4) 50%,
+    rgba(30, 41, 59, 0.6) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.skeleton-text {
+  height: 12px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.skeleton-block {
+  height: 80px;
+  border-radius: 8px;
+}
+
+/* =====================================================================
+   SOC Terminal Panel Style
+   ===================================================================== */
+.soc-terminal {
+  background: #020408;
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #10b981;
+  line-height: 1.6;
+}
+
+.soc-terminal::before {
+  content: '$ ';
+  color: #06b6d4;
+  opacity: 0.7;
+}
+
+/* Scan-line overlay for terminal panels (subtle) */
+.soc-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.soc-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =====================================================================
+   Focus Styles — Accessible
+   ===================================================================== */
+:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.6);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   Progress / Risk Score Bars
+   ===================================================================== */
+.risk-bar {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================================
+   Notification Toast
+   ===================================================================== */
+.soc-toast {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 1000;
+  animation: toast-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+/* =====================================================================
+   Interactive Row Highlight
+   ===================================================================== */
+.row-selectable {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.row-selectable:hover {
+  background-color: rgba(6, 182, 212, 0.05);
+}
+
+.row-selectable.active {
+  background-color: rgba(6, 182, 212, 0.1);
+  border-left: 2px solid #06b6d4;
+}
+
+/* =====================================================================
+   Chart / Graph Utility
+   ===================================================================== */
+.chart-grid line {
+  stroke: rgba(51, 65, 85, 0.3);
+  stroke-width: 1;
+}
+
+.chart-axis text {
+  fill: #64748b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+/* =====================================================================
+   Keyboard Shortcut Badge
+   ===================================================================== */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(71, 85, 105, 0.6);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #94a3b8;
+  min-width: 18px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
