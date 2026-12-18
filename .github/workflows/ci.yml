@@ -31,7 +31,7 @@ jobs:
       - name: Run Phase 9 AI Security & Evaluation Tests
         working-directory: ./backend
         run: |
-          pytest tests/test_phase9_ai_security_eval.py -v
+          python -m pytest tests/test_phase9_ai_security_eval.py -v
 
       - name: Run Full Adversarial Benchmark & Live Verification
         working-directory: ./backend
@@ -41,7 +41,7 @@ jobs:
       - name: Run Full Platform Regression Suite
         working-directory: ./backend
         run: |
-          pytest tests/test_phase2_ingestion.py tests/test_phase3_detection.py tests/test_phase4_correlation.py tests/test_phase5_agentic_investigation.py tests/test_phase6_rag_threat_intel.py tests/test_phase7_risk_policy_response.py tests/test_phase8_soc_dashboard.py tests/test_phase9_ai_security_eval.py -v
+          python -m pytest tests/test_phase2_ingestion.py tests/test_phase3_detection.py tests/test_phase4_correlation.py tests/test_phase5_agentic_investigation.py tests/test_phase6_rag_threat_intel.py tests/test_phase7_risk_policy_response.py tests/test_phase8_soc_dashboard.py tests/test_phase9_ai_security_eval.py -v
 
   frontend-typecheck:
     name: Frontend TypeScript & Lint Checks
