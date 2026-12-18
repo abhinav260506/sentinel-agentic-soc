@@ -1,3 +1,5 @@
+![AEGIS Banner](docs/aegis-banner.svg)
+
 # AEGIS
 
 ### Agentic Engine for Intelligent Security Investigation and Response
@@ -15,6 +17,8 @@
 ---
 
 ## 🎯 Primary Operational Objective
+
+![AEGIS Architecture](docs/aegis-architecture.svg)
 
 AEGIS replaces noisy alert queues and disjointed log searches with an autonomous, evidence-first investigation pipeline:
 
